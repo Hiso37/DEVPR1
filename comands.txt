@@ -1,0 +1,15 @@
+mkdir devops_lab1
+cd devops_lab1
+Set-Content -Path index.html -Value '<h1>Hello DevOps!</h1>'
+notepad Dockerfile
+FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/
+docker build -t my-devops-app .
+docker images
+docker run -d -p 8080:80 --name my-web my-devops-app
+docker ps
+docker exec -it my-web /bin/sh
+ls /usr/share/nginx/html/
+exit
+
+Відповіді:
