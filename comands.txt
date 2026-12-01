@@ -1,15 +1,21 @@
-mkdir devops_lab1
-cd devops_lab1
-Set-Content -Path index.html -Value '<h1>Hello DevOps!</h1>'
-notepad Dockerfile
-FROM nginx:alpine
-COPY index.html /usr/share/nginx/html/
-docker build -t my-devops-app .
-docker images
-docker run -d -p 8080:80 --name my-web my-devops-app
-docker ps
-docker exec -it my-web /bin/sh
-ls /usr/share/nginx/html/
-exit
-
-Відповіді:
+1. Образ (Image), Контейнер (Container)
+Образ - це статичний, незмінний шаблон (read-only): код, залежності,
+налаштування. 
+Контейнер - це запущений екземпляр образу, живий процес
+зі своїм записуваним шаром.
+ 
+ 
+2. Параметр -p 8080:80 у docker run
+Це публікація або іншими словами "мапінг" порту у форматі ХОСТ:КОНТЕЙНЕР.
+Порт 8080 на моїй машині перенаправляється на порт 80 всередині контейнера,
+де працює веб-сервер.
+ 
+Без -p контейнер ізольований у власній мережі Docker: порт 80 існує лише
+всередині нього, тож браузер на хості не зміг би до нього достукатися.
+Із -p сайт відкривається за адресою http://localhost:8080.
+ 
+ 
+3. Крапка «.» в кінці docker build
+Крапка — це build context: шлях до директорії, яку Docker передає
+демону для збірки. Тобто "." означає поточну папку, де лежать Dockerfile
+та файли, які потрібно скопіювати в образ (COPY / ADD).

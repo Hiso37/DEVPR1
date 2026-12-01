@@ -9,6 +9,5 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(response.encode("utf-8"))
 
 if __name__ == "__main__":
-    server = HTTPServer(("0.0.0.0", 8080), Handler)
-    print("Server running on port 8080...")
+    server = HTTPServer(("0.0.0.0", 80), Handler)
     server.serve_forever()
